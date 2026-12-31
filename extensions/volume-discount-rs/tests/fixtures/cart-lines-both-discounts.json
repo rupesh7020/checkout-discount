@@ -4,69 +4,54 @@
     "target": "cart.lines.discounts.generate.run",
     "input": {
       "cart": {
+        "cost": {
+          "subtotalAmount": {
+            "amount": "6.0",
+            "currencyCode": "INR"
+          }
+        },
+        "buyerIdentity": {
+            "customer": {
+            "hasAnyTag": false
+            }
+        },
         "lines": [
-          {
-            "id": "gid://shopify/CartLine/0",
-            "cost": {
-              "subtotalAmount": {
-                "amount": "6.0"
-              }
+        {
+          "id": "gid://shopify/CartLine/1",
+          "merchandise": {
+            "__typename": "ProductVariant",
+            "product": {
+              "id": "gid://shopify/Product/123456789"
             }
           }
-        ]
+        }
+      ]
       },
       "discount": {
-        "discountClasses": ["PRODUCT", "ORDER", "SHIPPING"]
+        "discountClasses": ["ORDER"],
+        "metafield": {
+          "jsonValue": {
+            "tiers": [
+              {
+                "minimumAmount": 2000,
+                "percentage": 5
+              },
+              {
+                "minimumAmount": 4000,
+                "percentage": 10
+              },
+              {
+                "minimumAmount": 6000,
+                "percentage": 15
+              }
+            ]
+          }
+        }
       }
     },
     "inputBytes": 126,
     "output": {
-      "operations": [
-        {
-          "orderDiscountsAdd": {
-            "candidates": [
-              {
-                "message": "10% OFF ORDER",
-                "targets": [
-                  {
-                    "orderSubtotal": {
-                      "excludedCartLineIds": []
-                    }
-                  }
-                ],
-                "value": {
-                  "percentage": {
-                    "value": "10.0"
-                  }
-                }
-              }
-            ],
-            "selectionStrategy": "FIRST"
-          }
-        },
-        {
-          "productDiscountsAdd": {
-            "candidates": [
-              {
-                "message": "20% OFF PRODUCT",
-                "targets": [
-                  {
-                    "cartLine": {
-                      "id": "gid://shopify/CartLine/0"
-                    }
-                  }
-                ],
-                "value": {
-                  "percentage": {
-                    "value": "20.0"
-                  }
-                }
-              }
-            ],
-            "selectionStrategy": "FIRST"
-          }
-        }
-      ]
+      "operations": []
     }
   }
 }

@@ -1,6 +1,7 @@
 {
   "name": "checkout-discount-app",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "react-router build",
     "dev": "shopify app dev",
@@ -73,11 +74,6 @@
   "resolutions": {
     "@graphql-tools/batch-execute": "10.3.1",
     "qs": "^6.16.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "qs": "^6.16.0"
-    }
   },
   "author": "rupesh.shinde"
 }

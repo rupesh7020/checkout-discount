@@ -7,6 +7,16 @@ import {
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import prisma from "./db.server";
 
+console.log("SHOPIFY SERVER ENV CHECK:", {
+  apiKeyMatches:
+    process.env.SHOPIFY_API_KEY ===
+    "11d7afdd53ddb9f81df9245120709044",
+
+  hasApiSecret: Boolean(process.env.SHOPIFY_API_SECRET),
+
+  appUrl: process.env.SHOPIFY_APP_URL || "Not available",
+});
+
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
   apiSecretKey: process.env.SHOPIFY_API_SECRET || "",

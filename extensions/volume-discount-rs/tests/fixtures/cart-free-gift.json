@@ -1,0 +1,107 @@
+{
+  "payload": {
+    "export": "cart_lines_discounts_generate_run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "cost": {
+          "subtotalAmount": {
+            "amount": "6000.0",
+            "currencyCode": "INR"
+          }
+        },
+        "buyerIdentity": {
+            "customer": {
+            "hasAnyTag": false
+            }
+        },
+        "lines": [
+            {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+            "__typename": "ProductVariant",
+            "product": {
+            "id": "gid://shopify/Product/123456789"
+            }
+            }
+            }
+            ]
+      },
+      "discount": {
+        "discountClasses": ["ORDER", "PRODUCT"],
+        "metafield": {
+            "jsonValue": {
+                "gift": {
+                "enabled": true,
+                "productId": "gid://shopify/Product/123456789",
+                "minimumAmount": 5000
+                },
+            "tiers": [
+                {
+                "minimumAmount": 2000,
+                "percentage": 5
+                },
+                {
+                "minimumAmount": 4000,
+                "percentage": 10
+                },
+                {
+                "minimumAmount": 6000,
+                "percentage": 15
+                }
+            ]
+            }
+        }
+        }
+    },
+    "inputBytes": 126,
+    "output": {
+    "operations": [
+        {
+            "orderDiscountsAdd": {
+            "candidates": [
+                {
+                "message": "15% OFF - Volume Discount",
+                "targets": [
+                    {
+                    "orderSubtotal": {
+                        "excludedCartLineIds": []
+                    }
+                    }
+                ],
+                "value": {
+                    "percentage": {
+                    "value": "15.0"
+                    }
+                }
+                }
+            ],
+            "selectionStrategy": "FIRST"
+            }
+        },
+        {
+            "productDiscountsAdd": {
+            "candidates": [
+                {
+                "message": "Free Gift",
+                "targets": [
+                    {
+                    "cartLine": {
+                        "id": "gid://shopify/CartLine/1"
+                    }
+                    }
+                ],
+                "value": {
+                    "percentage": {
+                    "value": "100.0"
+                    }
+                }
+                }
+            ],
+            "selectionStrategy": "FIRST"
+            }
+        }
+        ]
+    }
+  }
+}

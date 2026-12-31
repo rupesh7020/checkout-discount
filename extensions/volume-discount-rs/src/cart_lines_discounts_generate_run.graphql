@@ -2,14 +2,37 @@ query Input {
   cart {
     lines {
       id
-      cost {
-        subtotalAmount {
-          amount
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            id
+          }
         }
       }
     }
+
+    cost {
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+    }
+
+    buyerIdentity {
+      customer {
+        hasAnyTag(tags: ["B2B", "VIP"])
+      }
+    }
   }
+
   discount {
     discountClasses
+    metafield(
+      namespace: "$app"
+      key: "function-configuration"
+    ) {
+      jsonValue
+    }
   }
 }

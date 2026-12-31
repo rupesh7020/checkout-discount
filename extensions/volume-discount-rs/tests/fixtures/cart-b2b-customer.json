@@ -1,0 +1,57 @@
+{
+  "payload": {
+    "export": "cart_lines_discounts_generate_run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "cost": {
+          "subtotalAmount": {
+            "amount": "4000.0",
+            "currencyCode": "INR"
+          }
+        },
+        "buyerIdentity": {
+            "customer": {
+            "hasAnyTag": true
+            }
+        },
+        "lines": [
+        {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+            "__typename": "ProductVariant",
+            "product": {
+                "id": "gid://shopify/Product/123456789"
+            }
+            }
+        }
+        ]
+      },
+      "discount": {
+        "discountClasses": ["ORDER"],
+        "metafield": {
+            "jsonValue": {
+            "tiers": [
+                {
+                "minimumAmount": 2000,
+                "percentage": 5
+                },
+                {
+                "minimumAmount": 4000,
+                "percentage": 10
+                },
+                {
+                "minimumAmount": 6000,
+                "percentage": 15
+                }
+            ]
+            }
+        }
+        }
+    },
+    "inputBytes": 126,
+    "output": {
+    "operations": []
+    }
+  }
+}
