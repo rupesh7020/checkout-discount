@@ -69,7 +69,7 @@ function App() {
     ...metafieldConfig.gift,
   }));
 
-  const [giftProductTitle, setGiftProductTitle] = useState("");
+  const [, setGiftProductTitle] = useState("");
 
   const [error, setError] = useState("");
 
@@ -276,7 +276,7 @@ if (!response.ok || !responseData.success) {
         <s-stack gap="base">
 
           <s-text>
-            Configure automatic discounts based on the customer's cart subtotal.
+            Configure automatic discounts based on the customer&apos;s cart subtotal.
           </s-text>
 
           {error ? (
